@@ -1,0 +1,57 @@
+{
+  "title": "JVM Bench Dashboard (CPU/Heap/GC/Threads/Hikari)",
+  "timezone": "browser",
+  "schemaVersion": 37,
+  "panels": [
+    {
+      "type": "graph",
+      "title": "GC Time (s)",
+      "targets": [
+        {
+
+          "expr": "rate(jvm_gc_pause_seconds_sum[1m])"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "Hikari Active",
+      "targets": [
+        {
+
+          "expr": "hikaricp_connections_active"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "Heap Used (bytes)",
+      "targets": [
+        {
+
+          "expr": "jvm_memory_used_bytes{area=\"heap\"}"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "Process CPU %",
+      "targets": [
+        {
+
+          "expr": "process_cpu_usage"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "Threads Live",
+      "targets": [
+        {
+
+          "expr": "jvm_threads_live_threads"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+server:
+  port: ${APP_PORT:8082}
+
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/benchmark
+    username: ${DB_USER:benchmark}
+    password: ${DB_PASSWORD:benchmark}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      pool-name: BenchmarkHikariPool
+      maximum-pool-size: 20
+      minimum-idle: 10
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+      leak-detection-threshold: 60000
+
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        use_sql_comments: false
+        jdbc:
+          lob:
+            non_contextual_creation: true
+        cache:
+          use_second_level_cache: false
+          use_query_cache: false
+          region.factory_class: org.hibernate.cache.jcache.JCacheRegionFactory
+
+  data:
+    rest:
+      base-path: /api
+      return-body-on-create: true
+      return-body-on-update: true
+      default-page-size: 50
+      max-page-size: 100
+
+logging:
+  level:
+    root: WARN
+    com.benchmark.springdatarest: INFO
+    org.springframework.web: INFO
+    org.hibernate.SQL: OFF
+    org.hibernate.type.descriptor.sql: OFF
+    com.zaxxer.hikari: WARN
+
+management:
+  endpoints:
+    web:
+      base-path: /actuator
+      exposure:
+        include:
+          - prometheus
+          - health
+          - info
+          - metrics
+  endpoint:
+    prometheus:
+      enabled: true
+    health:
+      show-details: when_authorized
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+    tags:
+      application: variant-d
+      environment: benchmark
+
+spring:
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+  main:
+    banner-mode: off

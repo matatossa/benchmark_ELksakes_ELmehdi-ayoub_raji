@@ -1,0 +1,6 @@
+rules:
+  - pattern: 'HikariPool<name=(.*)><>(.*)'
+  - pattern: 'java.lang<type=Threading><>(.*)'
+  - pattern: 'java.lang<type=Memory><>(.*)'
+  - pattern: 'java.lang<type=GarbageCollector,name=(.*)><>CollectionCount'
+  - pattern: 'java.lang<type=GarbageCollector,name=(.*)><>CollectionTime'

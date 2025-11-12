@@ -1,0 +1,36 @@
+global:
+  scrape_interval:     15s
+  evaluation_interval: 15s
+
+rule_files:
+
+
+scrape_configs:
+
+  # Spring Boot Actuator (Jersey) – JMX exporter
+  - job_name: 'variant-a-jmx'
+    static_configs:
+      - targets: ['variant-a:9404']
+
+  # Spring Boot Actuator – Jersey
+  - job_name: 'variant-a'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['host.docker.internal:8080']
+
+  # Spring Boot Actuator – @RestController
+  - job_name: 'variant-c'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['host.docker.internal:8081']
+
+  # Spring Boot Actuator – Spring Data REST
+  - job_name: 'variant-d'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['host.docker.internal:8082']
+
+  # Prometheus self‑monitoring
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
